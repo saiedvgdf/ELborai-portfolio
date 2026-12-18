@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معرض أعمال البرعي | سعيد ماهر البرعي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080c0a;
+      --surface: #101713;
+      --surface-2: #152019;
+      --border: rgba(167, 243, 208, 0.13);
+      --text: #f3f7f5;
+      --muted: #9eb0a6;
+      --green: #22c55e;
+      --green-bright: #4ade80;
+      --green-glow: rgba(34, 197, 94, 0.24);
+      --radius: 20px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "IBM Plex Sans Arabic", "Cairo", sans-serif;
+      background:
+        radial-gradient(circle at 86% 6%, rgba(34, 197, 94, 0.13), transparent 36%),
+        radial-gradient(circle at 12% 48%, rgba(20, 83, 45, 0.22), transparent 44%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-name { font-family: "Cairo", sans-serif; }
+    .container { width: min(1180px, 92vw); margin: 0 auto; }
+
+    /* أيقونات تفاعلية ناعمة مع احترام prefers-reduced-motion */
+    .icon-btn, .tool-card, .social-chip, .play-badge, .phone-action, .tree-node {
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease), background 0.28s var(--ease), color 0.28s var(--ease);
+    }
+    .icon-btn:hover, .social-chip:hover, .phone-action:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 10px 26px var(--green-glow);
+      border-color: rgba(74, 222, 128, 0.55);
+    }
+    .tool-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      border-color: rgba(74, 222, 128, 0.5);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45), 0 0 24px rgba(34, 197, 94, 0.14);
+    }
+    .tool-card:hover .tool-icon {
+      transform: rotate(-6deg) scale(1.1);
+      color: var(--green-bright);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 12, 10, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(74, 222, 128, 0.65);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.16);
+      background: #0d1410;
+      flex-shrink: 0;
+    }
+    .brand-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+      display: block;
+    }
+    .brand-name { font-weight: 800; font-size: 1.06rem; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); display: block; }
+
+    .nav-links { display: flex; gap: 20px; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--green-bright); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #051108;
+      border-color: transparent;
+    }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-2px); }
+
+    /* Hero & Bento */
+    .hero { padding: 48px 0 28px; }
+    .bento-hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 20px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(21, 32, 25, 0.88), rgba(16, 23, 19, 0.97));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.32);
+      color: var(--green-bright);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+    h1 span { color: var(--green-bright); }
+    .hero-copy { color: var(--muted); font-size: 1.03rem; max-width: 64ch; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .portrait-box { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .portrait-frame {
+      aspect-ratio: 4 / 4.4;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      background: #0c120e;
+    }
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+      display: block;
+    }
+    .socials { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .stat {
+      background: rgba(8, 12, 10, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.4rem; color: var(--green-bright); font-family: "Cairo", sans-serif; }
+    .stat span { font-size: 0.82rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .section-head h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 800; }
+    .section-head p { color: var(--muted); max-width: 62ch; }
+
+    /* Portfolio Controls & Cards with Poster */
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .tab-btn, .filter-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active, .filter-btn.active {
+      background: rgba(34, 197, 94, 0.16);
+      color: var(--green-bright);
+      border-color: rgba(74, 222, 128, 0.55);
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .videos-grid.reels-mode {
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    }
+    .video-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .video-card:hover { border-color: rgba(74, 222, 128, 0.5); }
+
+    .media-stage {
+      position: relative;
+      width: 100%;
+      background: #0b110d;
+      overflow: hidden;
+    }
+    .media-stage.ratio-16-9 { aspect-ratio: 16 / 9; }
+    .media-stage.ratio-9-16 { aspect-ratio: 9 / 16; }
+
+    .media-stage img.poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .drive-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 10px;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(34, 197, 94, 0.22), transparent 55%),
+        linear-gradient(155deg, #101b14, #0a0f0c);
+    }
+    .drive-fallback .mini-btn {
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      color: var(--green-bright);
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .media-stage iframe.live-preview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease);
+    }
+    .video-card.preview-active .media-stage iframe.live-preview {
+      opacity: 1;
+    }
+
+    .overlay-info {
+      position: relative;
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(16, 23, 19, 0.94), #0d130f);
+      border-top: 1px solid rgba(167, 243, 208, 0.08);
+      display: grid;
+      gap: 7px;
+    }
+    .overlay-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--green-bright);
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      font-weight: 700;
+    }
+    .play-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(8, 12, 10, 0.78);
+      border: 1px solid rgba(74, 222, 128, 0.65);
+      color: var(--green-bright);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+    }
+    .video-card:hover .play-badge {
+      background: var(--green);
+      color: #051108;
+      transform: scale(1.08);
+    }
+    .overlay-info h3 { font-size: 1.03rem; }
+    .overlay-info p { font-size: 0.85rem; color: var(--muted); }
+
+    /* Interactive Niche Tree */
+    .tree-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+    }
+    .tree-root {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 24px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(34, 197, 94, 0.14), rgba(16, 23, 19, 0.95));
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+    .tree-branches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      position: relative;
+    }
+    .tree-node {
+      text-align: right;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #0c120e;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .tree-node:hover, .tree-node.active {
+      transform: translateY(-3px);
+      border-color: var(--green-bright);
+      background: rgba(34, 197, 94, 0.12);
+    }
+    .tree-node .n-icon { font-size: 1.35rem; display: block; margin-bottom: 6px; }
+    .tree-node strong { display: block; font-size: 0.98rem; }
+    .tree-node span { font-size: 0.78rem; color: var(--muted); }
+
+    .tree-detail {
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 16px;
+      background: #0a0f0c;
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Tools */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+    }
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .tool-card.featured {
+      border-color: rgba(74, 222, 128, 0.45);
+      background: linear-gradient(160deg, rgba(34, 197, 94, 0.12), var(--surface));
+    }
+    .tool-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.12);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      margin-bottom: 12px;
+      transition: transform 0.28s var(--ease), color 0.28s var(--ease);
+    }
+
+    /* Packages */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 18px;
+    }
+    .pkg {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .pkg.popular { border-color: rgba(74, 222, 128, 0.6); }
+    .pkg ul { list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 0.92rem; }
+    .pkg li::before { content: "✓ "; color: var(--green-bright); font-weight: 800; }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .phone-card {
+      background: rgba(8, 12, 10, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .phone-num {
+      font-family: "Cairo", sans-serif;
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      direction: ltr;
+      text-align: right;
+      margin-bottom: 12px;
+    }
+    .phone-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    form { display: grid; gap: 13px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0b110d;
+      color: var(--text);
+      font-family: inherit;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--green-bright);
+    }
+    .form-row-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 7, 5, 0.9);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal.open { display: grid; }
+    .modal-box {
+      width: min(920px, 96vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-frame-wrap { background: #000; display: grid; place-items: center; }
+    .modal-frame-wrap.is-16-9 iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+    .modal-frame-wrap.is-9-16 iframe { width: min(420px, 100%); aspect-ratio: 9 / 16; border: 0; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .bento-hero, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <div class="brand-avatar">
+          <img src="./avatar.jpg" alt="سعيد ماهر البرعي" onerror="this.style.display='none'" />
+        </div>
+        <div>
+          <span class="brand-name">معرض أعمال البرعي</span>
+          <span class="brand-sub">سعيد ماهر البرعي</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#portfolio">معرض الأعمال</a></li>
+        <li><a href="#niche-tree">شجرة القطاعات</a></li>
+        <li><a href="#tools">البرامج</a></li>
+        <li><a href="#packages">الباقات</a></li>
+        <li><a href="#contact">التواصل</a></li>
+      </ul>
+      <a class="btn btn-primary" href="#contact">اطلب مشروعك</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container bento-hero">
+        <div class="card">
+          <div class="pill">7 سنوات خبرة • مونتاج، تصوير احترافي، وذكاء اصطناعي</div>
+          <h1>مونتاج يرفع المشاهدة، <span>وتصوير ومحتوى</span> يبيعان بثقة.</h1>
+          <p class="hero-copy">
+            أنا <strong>سعيد ماهر البرعي</strong>، مونتير وصانع محتوى بخبرة 7 سنوات في هندسة الإيقاع، الخوارزميات، وتصوير المحتوى التسويقي للشركات والمؤسسات بإضاءة وصوت احترافي، إضافة إلى إنتاج <strong>100 فيديو طويل بالذكاء الاصطناعي</strong> لمؤسسة تعليمية وبناء قناتي الخاصة على يوتيوب.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#portfolio">استعراض الأعمال</a>
+            <a class="btn" href="#niche-tree">اكتشف فكرة لمجالك</a>
+          </div>
+          <div class="stats-grid">
+            <div class="stat"><strong>+7</strong><span>سنوات خبرة</span></div>
+            <div class="stat"><strong>100+</strong><span>فيديو طويل AI</span></div>
+            <div class="stat"><strong>360°</strong><span>فكرة، تصوير، مونتاج</span></div>
+          </div>
+        </div>
+
+        <aside class="card portrait-box">
+          <div class="portrait-frame">
+            <img src="./avatar.jpg" alt="سعيد ماهر البرعي — صورة شخصية" />
+          </div>
+          <div class="socials" aria-label="روابط السوشيال (جاهزة للتعديل)">
+            <a class="btn social-chip" href="#contact" data-social="youtube">YouTube</a>
+            <a class="btn social-chip" href="#contact" data-social="tiktok">TikTok</a>
+            <a class="btn social-chip" href="#contact" data-social="instagram">Instagram</a>
+            <a class="btn social-chip" href="#contact" data-social="behance">Behance</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>معرض الأعمال</h2>
+            <p>مقسم بين فيديوهات يوتيوب والطويلة (16:9) والريلز القصيرة (9:16) مع صور مصغرة ومعاينة داخلية فورية.</p>
+          </div>
+        </div>
+
+        <div class="controls" role="tablist">
+          <button class="tab-btn active" data-tab="all" type="button">الكل</button>
+          <button class="tab-btn" data-tab="long" type="button">فيديوهات طويلة / يوتيوب (16:9)</button>
+          <button class="tab-btn" data-tab="reels" type="button">ريلز وشورتس (9:16)</button>
+        </div>
+
+        <div class="controls" id="typeFilters">
+          <button class="filter-btn active" data-filter="all" type="button">كل الأنواع</button>
+          <button class="filter-btn" data-filter="youtube" type="button">YouTube</button>
+          <button class="filter-btn" data-filter="drive" type="button">Google Drive</button>
+          <button class="filter-btn" data-filter="ai" type="button">ذكاء اصطناعي</button>
+        </div>
+
+        <div class="videos-grid" id="videosGrid"></div>
+      </div>
+    </section>
+
+    <section id="niche-tree">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>شجرة القطاعات والأفكار</h2>
+            <p>مش لازم تلاقي فيديو بنفس اسم مشروعك عشان تبدأ؛ نرسم الفكرة، نصوّرها بجودة عالية، ونركّب إيقاع يبيع.</p>
+          </div>
+        </div>
+
+        <div class="tree-box">
+          <div class="tree-root">
+            <strong>جذر التنفيذ: فكرة + تصوير وإضاءة + مونتاج وAI</strong>
+            <p style="color: var(--muted); font-size: 0.94rem; margin-top: 4px;">
+              اختر مجالك من الفروع التالية لترى زاوية الفيديو المقترحة وأرسلها مباشرة على واتساب.
+            </p>
+          </div>
+
+          <div class="tree-branches" id="treeBranches"></div>
+
+          <div class="tree-detail" id="treeDetail">
+            <div>
+              <span class="tag" id="treeTag">تصور جاهز للتنفيذ</span>
+              <h3 id="treeTitle" style="margin-top: 6px;">المطاعم والكافيهات</h3>
+              <p id="treeDesc" style="color: var(--muted); font-size: 0.92rem;">
+                لقطات افتتاح شهية، حركة كاميرا قريبة، وعرض سريع لأكثر صنف مبيعاً في أول 3 ثوانٍ.
+              </p>
+            </div>
+            <button class="btn btn-primary" id="treeWhatsappBtn" type="button">اطلب فكرة لمجالك على واتساب</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>الأدوات والبرامج</h2>
+            <p>منظومة متكاملة للمونتاج، الموشن، التصميم، والذكاء الاصطناعي.</p>
+          </div>
+        </div>
+        <div class="tools-grid">
+          <div class="tool-card featured"><div class="tool-icon">Pr</div><h3>Premiere Pro</h3><p>مونتاج طويل واحترافي</p></div>
+          <div class="tool-card featured"><div class="tool-icon">Ae</div><h3>After Effects</h3><p>موشن جرافيك وcompositing</p></div>
+          <div class="tool-card"><div class="tool-icon">Dv</div><h3>DaVinci Resolve</h3><p>تصحيح ألوان ومونتاج</p></div>
+          <div class="tool-card"><div class="tool-icon">Cc</div><h3>CapCut</h3><p>ريلز سريعة وإيقاع حديث</p></div>
+          <div class="tool-card"><div class="tool-icon">Ps</div><h3>Photoshop</h3><p>ثامبنيل ومعالجة صور</p></div>
+          <div class="tool-card"><div class="tool-icon">Ai</div><h3>Illustrator</h3><p>فيكتور وهويات بصرية</p></div>
+          <div class="tool-card"><div class="tool-icon">Cv</div><h3>Canva</h3><p>قوالب سريعة للسوشيال</p></div>
+          <div class="tool-card featured"><div class="tool-icon">AI</div><h3>فيديوهات الذكاء الاصطناعي</h3><p>إنتاج وسلاسل طويلة (100+ فيديو)</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>باقات العمل</h2>
+            <p>مرونة كاملة حسب طبيعة قناتك أو حملتك التسويقية.</p>
+          </div>
+        </div>
+        <div class="packages-grid">
+          <article class="pkg">
+            <h3>باقة الريلز والشورتس</h3>
+            <p style="color: var(--muted)">مثالية للنمو السريع على TikTok وInstagram وShorts.</p>
+            <ul>
+              <li>إيقاع سريع وHooks جذابة</li>
+              <li>ترجمة عربية وتأثيرات صوتية</li>
+              <li>تصدير 9:16 جاهز للنشر</li>
+            </ul>
+            <a class="btn" href="#contact">اطلب الباقة</a>
+          </article>
+          <article class="pkg popular">
+            <h3>باقة يوتيوب والمحتوى الطويل</h3>
+            <p style="color: var(--muted)">للقنوات التعليمية، البودكاست، والشروحات العميقة.</p>
+            <ul>
+              <li>مونتاج Premiere Pro + موشن After Effects</li>
+              <li>ضبط صوت وألوان DaVinci / Adobe</li>
+              <li>تحسين الاحتفاظ بالمشاهد (Retention)</li>
+            </ul>
+            <a class="btn btn-primary" href="#contact">اطلب الباقة</a>
+          </article>
+          <article class="pkg">
+            <h3>باقة الشركات والذكاء الاصطناعي</h3>
+            <p style="color: var(--muted)">إنتاج تسويقي متكامل + سلاسل AI طويلة.</p>
+            <ul>
+              <li>تصوير احترافي بإضاءة وصوت مضبوط</li>
+              <li>إنتاج فيديوهات طويلة بالذكاء الاصطناعي</li>
+              <li>هوية وثامبنيل Photoshop &amp; Illustrator</li>
+            </ul>
+            <a class="btn" href="#contact">اطلب الباقة</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="card">
+          <h2>أرسل تفاصيل مشروعك</h2>
+          <p style="color: var(--muted); margin: 6px 0 16px;">يتم تحويل التفاصيل مباشرة إلى رسالة واتساب جاهزة.</p>
+
+          <form id="whatsappProjectForm">
+            <input type="text" id="clientName" placeholder="الاسم أو اسم الشركة" required />
+            <input type="tel" id="clientPhone" placeholder="رقم الهاتف أو واتساب" required />
+            <select id="clientService">
+              <option value="مونتاج فيديوهات طويلة / يوتيوب">مونتاج فيديوهات طويلة / يوتيوب</option>
+              <option value="ريلز وشورتس (9:16)">ريلز وشورتس (9:16)</option>
+              <option value="فيديوهات بالذكاء الاصطناعي">فيديوهات بالذكاء الاصطناعي</option>
+              <option value="تصوير وإنتاج تسويقي للشركات">تصوير وإنتاج تسويقي للشركات</option>
+            </select>
+            <select id="targetWhatsapp">
+              <option value="201050651787">إرسال إلى واتساب: 01050651787</option>
+              <option value="201014363251">إرسال إلى واتساب: 01014363251</option>
+            </select>
+            <textarea id="clientDetails" rows="4" placeholder="اكتب فكرة الفيديو أو عدد الحلقات والموعد المطلوب..."></textarea>
+            <div class="form-row-actions">
+              <button class="btn btn-primary" type="submit" style="flex: 1;">إرسال الطلب إلى واتساب</button>
+              <button class="btn" type="button" id="copyMsgBtn">نسخ نص الرسالة</button>
+            </div>
+            <p id="formFeedback" style="font-size: 0.86rem; color: var(--green-bright);"></p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>تواصل مباشر</h2>
+          <p style="color: var(--muted); margin: 6px 0 16px;">سعيد ماهر البرعي — معرض أعمال البرعي</p>
+
+          <div class="phone-card">
+            <div class="phone-num">01050651787</div>
+            <div class="phone-actions">
+              <a class="btn btn-primary phone-action" href="tel:01050651787">اتصال</a>
+              <a class="btn phone-action" href="https://wa.me/201050651787" target="_blank" rel="noopener">واتساب</a>
+              <button class="btn phone-action" type="button" data-copy="01050651787">نسخ الرقم</button>
+            </div>
+          </div>
+
+          <div class="phone-card">
+            <div class="phone-num">01014363251</div>
+            <div class="phone-actions">
+              <a class="btn btn-primary phone-action" href="tel:01014363251">اتصال</a>
+              <a class="btn phone-action" href="https://wa.me/201014363251" target="_blank" rel="noopener">واتساب</a>
+              <button class="btn phone-action" type="button" data-copy="01014363251">نسخ الرقم</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="modalTitle">معاينة الفيديو</strong>
+        <div style="display:flex; gap:8px;">
+          <a class="btn" id="modalExternalLink" href="#" target="_blank" rel="noopener">فتح في تبويب جديد</a>
+          <button class="btn icon-btn" id="closeModal" type="button">إغلاق ✕</button>
+        </div>
+      </div>
+      <div class="modal-frame-wrap is-16-9" id="modalFrameWrap"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">معرض أعمال البرعي — سعيد ماهر البرعي • جاهز للرفع على Netlify</div>
+  </footer>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: "reel-1",
+        title: "ريلز يوتيوب 1",
+        duration: "9:16 • Shorts",
+        format: "reels",
+        source: "youtube",
+        isAI: false,
+        poster: "",
+        url: "https://www.youtube.com/shorts/9HrHYocr0_g?feature=share",
+        desc: "مونتاج قصير بإيقاع سريع ومناسب للخوارزميات."
+      },
+      {
+        id: "reel-2",
+        title: "ريلز يوتيوب 2",
+        duration: "9:16 • Shorts",
+        format: "reels",
+        source: "youtube",
+        isAI: false,
+        poster: "",
+        url: "https://www.youtube.com/shorts/wTTQSFC482g?feature=share",
+        desc: "معالجة بصرية وصوتية لرفع نسبة الاحتفاظ."
+      },
+      {
+        id: "reel-3",
+        title: "ريلز يوتيوب 3",
+        duration: "9:16 • Shorts",
+        format: "reels",
+        source: "youtube",
+        isAI: false,
+        poster: "",
+        url: "https://www.youtube.com/shorts/yohvz3C8dv8?feature=share",
+        desc: "إخراج حديث للريلز والشورتس (9:16)."
+      },
+      {
+        id: "drive-long-1",
+        title: "فيديو درايف — سلسلة ذكاء اصطناعي",
+        duration: "16:9 • Drive",
+        format: "long",
+        source: "drive",
+        isAI: true,
+        poster: "./thumbs/vid1.jpg",
+        url: "https://drive.google.com/file/d/1qWN5IkmJlTI2hjXDXaD9LSoKWnNtqd6m/view?usp=sharing",
+        desc: "نموذج معاينة عبر Google Drive ضمن سلاسل الإنتاج."
+      },
+      {
+        id: "drive-long-2",
+        title: "فيديو درايف — إنتاج مؤسسي",
+        duration: "16:9 • Drive",
+        format: "long",
+        source: "drive",
+        isAI: true,
+        poster: "",
+        url: "https://drive.google.com/file/d/1UakTnUaL2oz00HltiDmMJKCMdL5qtTjz/view?usp=drive_link",
+        desc: "نموذج عمل محفوظ على Google Drive للمعاينة المباشرة."
+      }
+    ];
+
+    const NICHES = [
+      { icon: "🍽️", name: "المطاعم والكافيهات", tag: "تصور جاهز للتنفيذ", desc: "لقطات افتتاح شهية، حركة قريبة، وعرض سريع لأكثر صنف مبيعاً في أول 3 ثوانٍ." },
+      { icon: "🏛️", name: "المعماري والهندسة", tag: "تصور جاهز للتنفيذ", desc: "جولات قبل وبعد، إبراز الخامات والإضاءة، وشرح مبسط يبني ثقة العملاء." },
+      { icon: "🩺", name: "الأطباء والعيادات", tag: "تصور جاهز للتنفيذ", desc: "فيديوهات توعية قصيرة تبسّط الإجراء وتبرز خبرة الطبيب دون تعقيد." },
+      { icon: "🎓", name: "المدرسون والمنصات", tag: "خبرة موثقة (100+ AI)", desc: "سلاسل شرح منظمة، Hooks تعليمية، ودمج ذكي مع إنتاج طويل بالذكاء الاصطناعي." },
+      { icon: "🏢", name: "الشركات والمؤسسات", tag: "تصوير ومونتاج", desc: "أفلام تعريفية وحملات تسويقية متكاملة من الفكرة حتى التسليم." },
+      { icon: "🎬", name: "صناع المحتوى", tag: "Retention & Reels", desc: "رفع الاحتفاظ بالمشاهد، إيقاع حديث، وثامبنيل احترافي." }
+    ];
+
+    function extractYoutubeId(url) {
+      const m = url.match(/(?:shorts\/|v=|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
+      return m ? m[1] : "";
+    }
+
+    function getPosterUrl(item) {
+      if (item.poster && item.poster.trim()) return item.poster.trim();
+      if (item.source === "youtube") {
+        const vid = extractYoutubeId(item.url);
+        if (vid) return `https://img.youtube.com/vi/${vid}/hqdefault.jpg`;
+      }
+      return "";
+    }
+
+    function toEmbedUrl(item, autoplay = false) {
+      if (item.source === "youtube") {
+        const vid = extractYoutubeId(item.url);
+        if (vid) {
+          const params = autoplay ? "autoplay=1&mute=1&playsinline=1" : "rel=0";
+          return `https://www.youtube.com/embed/${vid}?${params}`;
+        }
+      }
+      if (item.source === "drive") {
+        const m = item.url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+      }
+      return item.url;
+    }
+
+    const grid = document.getElementById("videosGrid");
+    let activeTab = "all";
+    let activeFilter = "all";
+    let scrollObserver = null;
+    const isHoverDevice = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function deactivatePreview(card) {
+      card.classList.remove("preview-active");
+      const iframe = card.querySelector("iframe.live-preview");
+      if (iframe && iframe.src) iframe.src = "";
+    }
+
+    function activatePreview(card, project) {
+      if (prefersReduced || project.source !== "youtube") return;
+      const iframe = card.querySelector("iframe.live-preview");
+      if (!iframe) return;
+      const targetSrc = toEmbedUrl(project, true);
+      if (iframe.src !== targetSrc) iframe.src = targetSrc;
+      card.classList.add("preview-active");
+    }
+
+    function renderVideos() {
+      const filtered = PROJECTS.filter((item) => {
+        const matchTab = activeTab === "all" || item.format === activeTab;
+        const matchFilter =
+          activeFilter === "all" ||
+          (activeFilter === "ai" ? item.isAI : item.source === activeFilter);
+        return matchTab && matchFilter;
+      });
+
+      grid.classList.toggle("reels-mode", activeTab === "reels");
+      grid.innerHTML = filtered.map((p) => {
+        const ratioClass = p.format === "reels" ? "ratio-9-16" : "ratio-16-9";
+        const poster = getPosterUrl(p);
+        const stageContent = poster
+          ? `<img class="poster-img" loading="lazy" src="${poster}" alt="${p.title}" onerror="this.closest('.media-stage').innerHTML=window.__driveFallbackHtml('${p.id}')" />`
+          : buildDriveFallbackHtml(p);
+
+        return `
+          <article class="video-card" data-id="${p.id}">
+            <div class="media-stage ${ratioClass}">
+              <div class="play-badge" aria-hidden="true">▶</div>
+              ${stageContent}
+              <iframe class="live-preview" loading="lazy" allow="autoplay; encrypted-media" title="معاينة ${p.title}"></iframe>
+            </div>
+            <div class="overlay-info">
+              <div class="overlay-top">
+                <span class="tag">${p.duration}</span>
+                <span class="tag">${p.source === "youtube" ? "YouTube" : "Google Drive"}${p.isAI ? " • AI" : ""}</span>
+              </div>
+              <h3>${p.title}</h3>
+              <p>${p.desc}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      bindCardInteractions(filtered);
+    }
+
+    function buildDriveFallbackHtml(p) {
+      return `
+        <div class="drive-fallback">
+          <span class="tag">Google Drive</span>
+          <strong>${p.title}</strong>
+          <span class="mini-btn">معاينة ↗</span>
+        </div>
+      `;
+    }
+
+    window.__driveFallbackHtml = (id) => {
+      const p = PROJECTS.find((x) => x.id === id);
+      return p ? buildDriveFallbackHtml(p) : "";
+    };
+
+    function bindCardInteractions(items) {
+      const map = new Map(items.map((i) => [i.id, i]));
+      if (scrollObserver) scrollObserver.disconnect();
+
+      const cards = grid.querySelectorAll(".video-card");
+      cards.forEach((card) => {
+        const project = map.get(card.dataset.id);
+        if (!project) return;
+
+        let hoverTimer = null;
+        if (isHoverDevice) {
+          card.addEventListener("mouseenter", () => {
+            hoverTimer = setTimeout(() => activatePreview(card, project), 260);
+          });
+          card.addEventListener("mouseleave", () => {
+            clearTimeout(hoverTimer);
+            deactivatePreview(card);
+          });
+        }
+
+        card.addEventListener("click", () => openProject(project));
+      });
+
+      if (!isHoverDevice && !prefersReduced && "IntersectionObserver" in window) {
+        scrollObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const card = entry.target;
+              const project = map.get(card.dataset.id);
+              if (!project) return;
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
+                activatePreview(card, project);
+              } else {
+                deactivatePreview(card);
+              }
+            });
+          },
+          { threshold: [0.65] }
+        );
+        cards.forEach((c) => scrollObserver.observe(c));
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        renderVideos();
+      });
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderVideos();
+      });
+    });
+
+    /* Tree Render */
+    const treeBranches = document.getElementById("treeBranches");
+    const treeTag = document.getElementById("treeTag");
+    const treeTitle = document.getElementById("treeTitle");
+    const treeDesc = document.getElementById("treeDesc");
+    let selectedNiche = NICHES[0];
+
+    treeBranches.innerHTML = NICHES.map((n, idx) => `
+      <button class="tree-node ${idx === 0 ? "active" : ""}" type="button" data-niche="${idx}">
+        <span class="n-icon">${n.icon}</span>
+        <strong>${n.name}</strong>
+        <span>${n.tag}</span>
+      </button>
+    `).join("");
+
+    treeBranches.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-niche]");
+      if (!btn) return;
+      document.querySelectorAll(".tree-node").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedNiche = NICHES[Number(btn.dataset.niche)];
+      treeTag.textContent = selectedNiche.tag;
+      treeTitle.textContent = selectedNiche.name;
+      treeDesc.textContent = selectedNiche.desc;
+    });
+
+    document.getElementById("treeWhatsappBtn").addEventListener("click", () => {
+      const msg = encodeURIComponent(`مرحباً سعيد، مهتم بفكرة تصوير ومونتاج لمجال: ${selectedNiche.name}`);
+      window.open(`https://wa.me/201050651787?text=${msg}`, "_blank", "noopener");
+    });
+
+    /* Modal */
+    const modal = document.getElementById("videoModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalFrameWrap = document.getElementById("modalFrameWrap");
+    const modalExternalLink = document.getElementById("modalExternalLink");
+
+    function openProject(p) {
+      modalTitle.textContent = p.title;
+      modalExternalLink.href = p.url;
+      modalFrameWrap.className = `modal-frame-wrap ${p.format === "reels" ? "is-9-16" : "is-16-9"}`;
+      modalFrameWrap.innerHTML = `<iframe src="${toEmbedUrl(p, false)}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      modal.classList.add("open");
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modalFrameWrap.innerHTML = "";
+    }
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+    /* WhatsApp Form */
+    function buildWhatsappMessage() {
+      const name = document.getElementById("clientName").value.trim() || "غير محدد";
+      const phone = document.getElementById("clientPhone").value.trim() || "غير محدد";
+      const service = document.getElementById("clientService").value;
+      const details = document.getElementById("clientDetails").value.trim() || "بدون تفاصيل إضافية";
+      return [
+        "طلب جديد — معرض أعمال البرعي",
+        `الاسم/الشركة: ${name}`,
+        `الهاتف: ${phone}`,
+        `الخدمة: ${service}`,
+        `التفاصيل: ${details}`
+      ].join("\n");
+    }
+
+    document.getElementById("whatsappProjectForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const target = document.getElementById("targetWhatsapp").value;
+      const text = encodeURIComponent(buildWhatsappMessage());
+      window.open(`https://wa.me/${target}?text=${text}`, "_blank", "noopener");
+      document.getElementById("formFeedback").textContent = "تم تجهيز الرسالة وفتح واتساب.";
+    });
+
+    document.getElementById("copyMsgBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildWhatsappMessage());
+        document.getElementById("formFeedback").textContent = "تم نسخ نص الرسالة ✓";
+      } catch {
+        document.getElementById("formFeedback").textContent = "تعذر النسخ تلقائياً.";
+      }
+    });
+
+    /* Copy Phone Numbers */
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const num = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(num);
+          const old = btn.textContent;
+          btn.textContent = "تم النسخ ✓";
+          setTimeout(() => (btn.textContent = old), 1600);
+        } catch {
+          btn.textContent = num;
+        }
+      });
+    });
+
+    renderVideos();
+  </script>
+</body>
+</html>
